@@ -380,7 +380,7 @@ watch(randomOptions, (value) => {
 <style scoped>
 .dex-options { min-width: 0; margin-block: 8px; }
 summary { cursor: pointer; font-weight: 700; }
-.option-grid, .range-grid { display: grid; gap: 6px 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); }
+.option-grid, .range-grid { display: grid; gap: 6px 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); }
 label, fieldset { min-width: 0; }
 label { display: block; margin-block: 5px; }
 select, input[type='number'] {

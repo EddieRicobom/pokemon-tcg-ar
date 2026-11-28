@@ -58,4 +58,15 @@ describe('navegação universal por controle', () => {
     }
     app.unmount();
   });
+
+  it('não cobre a Pokédex e permite abrir o menu pelo teclado', async () => {
+    window.location.hash = '#/pokedex';
+    const root = document.createElement('main'); root.className = 'app'; document.body.append(root);
+    const app = createApp(UniversalControls); app.mount(root); await nextTick();
+    expect(root.querySelector('.universal-controls')).toBeNull();
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'm', bubbles: true }));
+    await nextTick();
+    expect(root.querySelector('.universal-menu-panel')).not.toBeNull();
+    app.unmount(); window.location.hash = '#/';
+  });
 });
