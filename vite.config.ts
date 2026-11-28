@@ -72,6 +72,14 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
+            // Imagens remotas só entram no cache quando exibidas, com limite de armazenamento.
+            urlPattern: ({ url, request }) => request.destination === 'image' &&
+              ((url.hostname === 'raw.githubusercontent.com' && url.pathname.startsWith('/PokeAPI/sprites/')) ||
+                (url.hostname === 'play.pokemonshowdown.com' && url.pathname.startsWith('/sprites/'))),
+            handler: 'CacheFirst',
+            options: { cacheName: 'pokedex-remote-sprites-v1', cacheableResponse: { statuses: [0, 200] }, expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 90 } },
+          },
+          {
             urlPattern: runtimeAssetPattern(base, 'audio/'),
             handler: 'CacheFirst',
             options: { cacheName: 'music-v1', rangeRequests: true, cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 24, maxAgeSeconds: 60 * 60 * 24 * 90 } },

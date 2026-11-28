@@ -1,5 +1,5 @@
 <script setup lang="ts">
-export type NavIconName = 'escanear' | 'varias' | 'vila' | 'caixa' | 'cartas' | 'diagnostico' | 'treinador' | 'pins';
+export type NavIconName = 'escanear' | 'varias' | 'vila' | 'caixa' | 'cartas' | 'diagnostico' | 'treinador' | 'pins' | 'pokedex';
 defineProps<{ name: NavIconName }>();
 </script>
 
@@ -41,6 +41,11 @@ defineProps<{ name: NavIconName }>();
     <template v-else-if="name === 'treinador'">
       <circle cx="12" cy="9" r="5.5" />
       <path d="m12 6.6.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 8.7l2-.3L12 6.6ZM8.6 13.6 7 20l5-2.4 5 2.4-1.6-6.4" />
+    </template>
+    <template v-else-if="name === 'pokedex'">
+      <rect x="5" y="3" width="14" height="18" rx="2" />
+      <circle cx="9" cy="7" r="1.5" />
+      <path d="M8 12h8M8 15h8M8 18h5" />
     </template>
     <!-- Diagnóstico: linha de pulso -->
     <template v-else>

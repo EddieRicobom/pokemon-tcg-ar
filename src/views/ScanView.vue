@@ -1352,6 +1352,7 @@ const VERDICT_PT = { aceita: 'aceita', duvida: 'em dúvida', rejeitada: 'rejeita
           {{ teamAction === 'loading' ? 'Levando para a Vila…' : teamAction === 'added' ? 'Na Vila ✓' : teamAction === 'already' ? 'Já mora na Vila ✓' : teamAction === 'full' ? 'Vila cheia' : teamAction === 'unavailable' ? 'Pokémon não carregado' : 'Próximo passo: levar para a Vila' }}
         </button>
         <a class="button" :href="routeHref('cartas')">Ver em Minhas cartas</a>
+        <a v-for="dexId in scan.card.dexIds" :key="dexId" class="button" :href="`#/pokedex?pokemon=${dexId}`">Identificar na Pokédex<span v-if="scan.card.dexIds.length > 1"> nº {{ dexId }}</span></a>
         <a class="button" :href="routeHref('escanear', scan.card.id)">Ver esta carta em AR</a>
         <a class="button" :href="routeHref('arena')">Abrir a Arena</a>
         <button type="button" @click="scanAnother">Escanear outra carta</button>

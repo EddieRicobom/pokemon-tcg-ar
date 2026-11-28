@@ -4,6 +4,8 @@ import { arenaFlags, gameHref, gameShortcutOf, parseRoute, redirectFor, remember
 describe('rotas por hash', () => {
   it('conhece a rota do Treinador', () => {
     expect(parseRoute('#/treinador')).toEqual({ name: 'treinador' });
+    expect(parseRoute('#/pokedex')).toEqual({ name: 'pokedex' });
+    expect(routeHref('pokedex')).toBe('#/pokedex');
     expect(parseRoute('#/pins')).toEqual({ name: 'pins' });
     expect(parseRoute('#/arena')).toEqual({ name: 'arena' });
     expect(routeHref('pins')).toBe('#/pins');
