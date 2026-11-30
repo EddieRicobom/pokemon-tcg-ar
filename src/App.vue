@@ -21,6 +21,7 @@ const TorreView = lazyView(() => import('./views/TorreView.vue'));
 const DiagnosticoView = lazyView(() => import('./views/DiagnosticoView.vue'));
 const PinsView = lazyView(() => import('./views/PinsView.vue'));
 const TreinadorView = lazyView(() => import('./views/TreinadorView.vue'));
+const PokedexView = lazyView(() => import('./components/pokedex/PokedexDevice.vue'));
 const VariasView = lazyView(() => import('./views/VariasView.vue'));
 
 const capabilities = detectCapabilities();
@@ -50,11 +51,12 @@ watchEffect(() => document.documentElement.toggleAttribute('data-rotom', effecti
  * diálogo do prédio oferece a Arena, a Liga e as corridas 6×6). Pins também abre pela Vila: essas telas
  * continuam existindo e abrindo por endereço e por link, mas não têm aba nem sub-aba, e a aba da Vila fica acesa.
  */
-const tabs: { name: 'escanear' | 'vila' | 'cartas' | 'treinador'; label: string }[] = [
+const tabs: { name: 'escanear' | 'vila' | 'cartas' | 'treinador' | 'pokedex'; label: string }[] = [
   { name: 'escanear', label: 'Escanear' },
   { name: 'vila', label: 'Vila' },
   { name: 'cartas', label: 'Cartas' },
   { name: 'treinador', label: 'Treinador' },
+  { name: 'pokedex', label: 'Pokédex' },
 ];
 const scanModes: { name: RouteName; label: string }[] = [
   { name: 'escanear', label: 'Uma carta' },
@@ -148,6 +150,7 @@ watch(
     <PinsView v-else-if="route.name === 'pins'" />
     <CarregarView v-else-if="route.name === 'cartas'" />
     <TreinadorView v-else-if="route.name === 'treinador'" />
+    <PokedexView v-else-if="route.name === 'pokedex'" />
     <DiagnosticoView v-else />
 
     <RewardToasts />

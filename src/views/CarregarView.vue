@@ -455,6 +455,7 @@ onBeforeUnmount(() => thumbUrls.splice(0).forEach((url) => URL.revokeObjectURL(u
             <strong>{{ d.name }} <span class="badge digital" title="Digital: não vem de uma carta física">✨ Digital</span></strong>
             <span>Pokédex nº {{ d.dexId }} · {{ d.origin }}{{ d.stage > 0 ? ` · evoluiu ${d.stage}×` : '' }}</span>
             <small>Chegou em {{ d.since }}</small>
+            <a class="button" :href="`#/pokedex?pokemon=${d.dexId}`">Identificar na Pokédex</a>
           </div>
         </li>
       </ul>

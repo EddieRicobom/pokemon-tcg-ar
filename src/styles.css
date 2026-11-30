@@ -610,9 +610,9 @@ a:focus-visible {
   min-width: 0;
 }
 
-/* Quatro abas: cabe com folga; os rótulos ficam um pouco maiores. */
+/* Cinco abas também precisam caber em telas pequenas. */
 .tabs a {
-  font-size: 0.76rem;
+  font-size: 0.68rem;
 }
 
 .tabs a svg {

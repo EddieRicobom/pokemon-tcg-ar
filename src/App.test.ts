@@ -30,7 +30,7 @@ describe('App', () => {
     expect(text).toContain('Digital Holo');
     expect(text).toContain('Escanear carta');
     const tabs = [...(host?.querySelectorAll('nav.tabs a') ?? [])].map((a) => [a.textContent?.trim(), a.getAttribute('href')]);
-    expect(tabs).toEqual([['Escanear', '#/'], ['Vila', '#/vila'], ['Cartas', '#/cartas'], ['Treinador', '#/treinador']]);
+    expect(tabs).toEqual([['Escanear', '#/'], ['Vila', '#/vila'], ['Cartas', '#/cartas'], ['Treinador', '#/treinador'], ['Pokédex', '#/pokedex']]);
     expect(host?.querySelectorAll('nav.modes a')).toHaveLength(2);
     expect(host?.querySelector('a.header-gear')?.getAttribute('href')).toBe('#/diagnostico');
     expect(host?.querySelector('video')).not.toBeNull();

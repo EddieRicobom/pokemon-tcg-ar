@@ -1,6 +1,6 @@
 import { onBeforeUnmount, ref } from 'vue';
 
-export type RouteName = 'escanear' | 'varias' | 'vila' | 'torre' | 'cartas' | 'caixa' | 'arena' | 'pins' | 'treinador' | 'diagnostico';
+export type RouteName = 'escanear' | 'varias' | 'vila' | 'torre' | 'cartas' | 'caixa' | 'arena' | 'pins' | 'treinador' | 'pokedex' | 'diagnostico';
 
 export interface Route {
   name: RouteName;
@@ -38,6 +38,7 @@ export function parseRoute(hash: string): Route {
   const old = OLD_ROUTES.get(first ?? '');
   if (old) return { name: old };
   if (first === 'treinador') return { name: 'treinador' };
+  if (first === 'pokedex') return { name: 'pokedex' };
   if (first === 'diagnostico') return { name: 'diagnostico' };
   const id = rest.join('/');
   if (!id) return { name: 'escanear' };

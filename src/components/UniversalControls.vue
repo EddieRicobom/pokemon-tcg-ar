@@ -13,7 +13,9 @@ const links: { name: RouteName; label: string }[] = [
   { name: 'cartas', label: 'Cartas' },
   { name: 'treinador', label: 'Treinador' },
 ];
-const visible = computed(() => route.value.name !== 'vila');
+// A Pokédex tem seus próprios botões; o controle sobreposto cobria o visor em paisagem.
+// Os ouvintes de teclado e controle físico continuam ativos mesmo sem o painel flutuante.
+const visible = computed(() => route.value.name !== 'vila' && (route.value.name !== 'pokedex' || menuOpen.value));
 const routeStack: string[] = [];
 let lastHash = window.location.hash;
 let skipHistoryPush = false;
